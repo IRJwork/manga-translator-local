@@ -166,7 +166,7 @@ Everything runs on your machine or on your local network. The extension talks to
 | `npm run fonts:data`      | re-downloads the free fonts into `vendor/fonts/` (WOFF2 + `OFL.txt`) and regenerates `src/content/fonts.js` |
 | `npm run lint:firefox`    | optional `web-ext lint` on `dist/firefox`                                                           |
 
-**Continuous integration (GitHub Actions)**: every push and pull request runs the tests, builds and checks the packages (`.github/workflows/ci.yml`). A version pushed to `main`/`master` (or a `vX.Y.Z` tag) is published automatically to GitHub Releases with both archives if it has no release yet (`.github/workflows/release.yml`); details in [RELEASING.md](RELEASING.md). Packages built by the workflows automatically embed the GitHub repository (`GITHUB_REPOSITORY`) for the update check.
+**Continuous integration (GitHub Actions)**: every push and pull request runs the tests, builds and checks the packages (`.github/workflows/ci.yml`). A version pushed to `main`/`master` (or a `vX.Y.Z` tag) is published automatically to GitHub Releases with both archives if it has no release yet (`.github/workflows/release.yml`). Packages built by the workflows automatically embed the GitHub repository (`GITHUB_REPOSITORY`) for the update check.
 
 Project layout:
 
@@ -188,7 +188,7 @@ dev-models/     local offline models (never shipped)
 docs/imgs/      before / after screenshots for the gallery (repository documentation only)
 ```
 
-Documentation at the repository root: [DEMO.md](DEMO.md) (before / after gallery), [MATERIEL.md](MATERIEL.md) (hardware and configuration; French with an English summary), [ARCHITECTURE.md](ARCHITECTURE.md), [CONTRIBUTING.md](CONTRIBUTING.md), [PRIVACY.md](PRIVACY.md), [RELEASING.md](RELEASING.md), [SECURITY.md](SECURITY.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [CHANGELOG.md](CHANGELOG.md).
+Documentation at the repository root: [DEMO.md](DEMO.md) (before / after gallery), [MATERIEL.md](MATERIEL.md) (hardware and configuration; French with an English summary), [ARCHITECTURE.md](ARCHITECTURE.md), [CONTRIBUTING.md](CONTRIBUTING.md), [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [CHANGELOG.md](CHANGELOG.md).
 
 The built packages use the same organised layout as the source (see `tools/layout.mjs` for the exact mapping):
 
@@ -211,7 +211,7 @@ src/
   readers/       OCR readers
   models/        model download managers
   shared/        config, i18n, language table, SHA-256, update check (GitHub repository embedded by the build)
-README.md, README.fr.md, LICENSE, CHANGELOG.md, CONTRIBUTING.md, ARCHITECTURE.md, PRIVACY.md, RELEASING.md, SECURITY.md, THIRD_PARTY_NOTICES.md, DEMO.md, MATERIEL.md, docs/imgs/README.md
+README.md, README.fr.md, LICENSE, CHANGELOG.md, CONTRIBUTING.md, ARCHITECTURE.md, PRIVACY.md, SECURITY.md, THIRD_PARTY_NOTICES.md, DEMO.md, MATERIEL.md, docs/imgs/README.md
 ```
 
 The `docs/imgs/*.png` screenshots are repository documentation only: `DEMO.md` and the READMEs reference them, but they are not copied into `dist/` or the `.zip` archives. More in [ARCHITECTURE.md](ARCHITECTURE.md) and [CONTRIBUTING.md](CONTRIBUTING.md).

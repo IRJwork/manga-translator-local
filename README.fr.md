@@ -166,7 +166,7 @@ Tout tourne sur ta machine ou sur ton réseau local. L'extension contacte : le s
 | `npm run fonts:data`      | retélécharge les polices libres dans `vendor/fonts/` (WOFF2 + `OFL.txt`) et régénère `src/content/fonts.js`              |
 | `npm run lint:firefox`    | `web-ext lint` facultatif sur `dist/firefox`                                                                              |
 
-**Intégration continue (GitHub Actions)** : chaque push et pull request exécute les tests, construit et contrôle les paquets (`.github/workflows/ci.yml`). Une version poussée sur `main`/`master` (ou un tag `vX.Y.Z`) est publiée automatiquement dans les Releases GitHub avec les deux archives si elle n'a pas encore de release (`.github/workflows/release.yml`) ; détails dans [RELEASING.md](RELEASING.md). Les paquets construits par les workflows intègrent automatiquement le dépôt GitHub (`GITHUB_REPOSITORY`) pour le contrôle de version.
+**Intégration continue (GitHub Actions)** : chaque push et pull request exécute les tests, construit et contrôle les paquets (`.github/workflows/ci.yml`). Une version poussée sur `main`/`master` (ou un tag `vX.Y.Z`) est publiée automatiquement dans les Releases GitHub avec les deux archives si elle n'a pas encore de release (`.github/workflows/release.yml`). Les paquets construits par les workflows intègrent automatiquement le dépôt GitHub (`GITHUB_REPOSITORY`) pour le contrôle de version.
 
 Organisation du dépôt :
 
@@ -188,7 +188,7 @@ dev-models/     modèles locaux hors ligne (jamais livrés)
 docs/imgs/      captures avant / après de la galerie (documentation du dépôt uniquement)
 ```
 
-Documentation à la racine : [DEMO.md](DEMO.md) (galerie avant / après), [MATERIEL.md](MATERIEL.md) (matériel et configuration), [ARCHITECTURE.md](ARCHITECTURE.md), [CONTRIBUTING.md](CONTRIBUTING.md), [PRIVACY.md](PRIVACY.md), [RELEASING.md](RELEASING.md), [SECURITY.md](SECURITY.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [CHANGELOG.md](CHANGELOG.md).
+Documentation à la racine : [DEMO.md](DEMO.md) (galerie avant / après), [MATERIEL.md](MATERIEL.md) (matériel et configuration), [ARCHITECTURE.md](ARCHITECTURE.md), [CONTRIBUTING.md](CONTRIBUTING.md), [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [CHANGELOG.md](CHANGELOG.md).
 
 Les paquets construits reprennent la même arborescence organisée (`tools/layout.mjs` donne la correspondance exacte) :
 
@@ -211,7 +211,7 @@ src/
   readers/       lecteurs OCR
   models/        gestionnaires de modèles
   shared/        config, i18n, table des langues, SHA-256, contrôle de version (dépôt GitHub intégré au build)
-README.md, README.fr.md, LICENSE, CHANGELOG.md, CONTRIBUTING.md, ARCHITECTURE.md, PRIVACY.md, RELEASING.md, SECURITY.md, THIRD_PARTY_NOTICES.md, DEMO.md, MATERIEL.md, docs/imgs/README.md
+README.md, README.fr.md, LICENSE, CHANGELOG.md, CONTRIBUTING.md, ARCHITECTURE.md, PRIVACY.md, SECURITY.md, THIRD_PARTY_NOTICES.md, DEMO.md, MATERIEL.md, docs/imgs/README.md
 ```
 
 Les captures `docs/imgs/*.png` servent uniquement la documentation du dépôt : elles sont référencées par `DEMO.md` et les README, mais ne sont pas copiées dans `dist/` ni dans les archives `.zip`. Plus de détails dans [ARCHITECTURE.md](ARCHITECTURE.md) et [CONTRIBUTING.md](CONTRIBUTING.md).

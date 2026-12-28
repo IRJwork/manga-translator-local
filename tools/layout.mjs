@@ -85,7 +85,6 @@ export const DOCS = [
   { out: 'MATERIEL.md', src: 'MATERIEL.md' },
   { out: 'docs/imgs/README.md', src: 'docs/imgs/README.md' },
   { out: 'PRIVACY.md', src: 'PRIVACY.md' },
-  { out: 'RELEASING.md', src: 'RELEASING.md' },
   { out: 'SECURITY.md', src: 'SECURITY.md' },
   { out: 'THIRD_PARTY_NOTICES.md', src: 'THIRD_PARTY_NOTICES.md' }
 ];

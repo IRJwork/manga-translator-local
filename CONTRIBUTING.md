@@ -33,7 +33,7 @@ npm run check
 
 Après une modification du moteur ou des lecteurs, ajoute ou adapte un test ciblé dans `tools/` (par exemple `tools/auto-hybrid.test.cjs`, `tools/prompt-boost.test.cjs`, `tools/fonts.test.cjs`, `tools/server-lan.test.cjs` pour le serveur LAN, les règles DNR et Firefox Android).
 
-La CI GitHub Actions (`.github/workflows/ci.yml`) rejoue `npm test`, la construction et `node tools/check.mjs all` sur chaque push et pull request. Les releases GitHub sont publiées automatiquement par `.github/workflows/release.yml` (voir [RELEASING.md](RELEASING.md)).
+La CI GitHub Actions (`.github/workflows/ci.yml`) rejoue `npm test`, la construction et `node tools/check.mjs all` sur chaque push et pull request. Les releases GitHub sont publiées automatiquement par `.github/workflows/release.yml` quand une nouvelle version est poussée sur `main`/`master` (ou via un tag `vX.Y.Z`).
 
 ## Ajouter une langue à un lecteur
 
