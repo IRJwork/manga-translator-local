@@ -1,0 +1,6 @@
+{
+  "extName": { "message": "Manga Translator Local" },
+  "extDescription": { "message": "Traduisez manga, manhwa et webtoons sur la page avec une IA locale (LM Studio ou Ollama). Confidentiel." },
+  "actionTitle": { "message": "Manga Translator" },
+  "commandToggle": { "message": "Afficher l'original / la traduction" }
+}

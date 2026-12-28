@@ -1,0 +1,385 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#f6f7fb; --glow:#e7eaff; --card:#fff; --card-2:#f3f5fb; --ink:#12162a; --mute:#5f677c;
+    --line:#e2e6f0; --line-2:#ccd3e5; --acc:#4f46e5; --acc-2:#7c3aed; --acc-soft:#eef0ff;
+    --ok:#16a34a; --ok-soft:#e7f6ed; --err:#dc2626; --err-soft:#fdecec; --warn:#b45309; --warn-soft:#fff6e5;
+    --grad:linear-gradient(135deg,#6366f1,#7c3aed);
+    --shadow:0 1px 2px rgba(18,22,42,.05), 0 6px 16px -8px rgba(18,22,42,.16);
+    --r:14px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      color-scheme:dark;
+      --bg:#0c101b; --glow:#1a2040; --card:#141a2b; --card-2:#1b2338; --ink:#eef1f8; --mute:#9aa3b8;
+      --line:#252e47; --line-2:#354162; --acc:#818cf8; --acc-2:#a78bfa; --acc-soft:#1d2550;
+      --ok:#4ade80; --ok-soft:#10291d; --err:#f87171; --err-soft:#331618; --warn:#fbbf24; --warn-soft:#2c2311;
+      --grad:linear-gradient(135deg,#6366f1,#8b5cf6);
+      --shadow:0 1px 2px rgba(0,0,0,.35), 0 10px 22px -10px rgba(0,0,0,.55);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+  html{background:var(--bg)}
+  body{
+    margin:0;width:360px;min-height:80px;color:var(--ink);
+    background:radial-gradient(520px 220px at 100% -10%,var(--glow),transparent 70%),var(--bg);
+    font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* Firefox Android : le popup s'ouvre en plein écran (ou dans un onglet) ; il occupe la largeur disponible.
+     Ciblé par la classe .android (et non par une media query tactile) pour ne jamais affecter un PC tactile ;
+     aucune unité vw/vh ici : dans un popup auto-dimensionné, 100vw crée une mesure circulaire qui rétrécit la fenêtre. */
+  html.android body{width:100%;max-width:520px;margin:0 auto}
+  .android .kbd-hint{display:none!important}
+
+  header{display:flex;align-items:center;gap:9px;padding:15px 15px 11px}
+  header>div:not(.logo){flex:1;min-width:0}
+  .logo{
+    flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:var(--grad);box-shadow:0 6px 14px -6px rgba(99,102,241,.75);
+  }
+  .logo svg{width:20px;height:20px}
+  h1{font-size:15px;font-weight:700;letter-spacing:-.01em;margin:0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header p{margin:1px 0 0;color:var(--mute);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip{
+    flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line);font-size:10px;font-weight:600;color:var(--mute);white-space:nowrap;
+    max-width:146px;overflow:hidden;text-overflow:ellipsis;
+  }
+  .chip i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--mute)}
+  .chip.ok{color:var(--ok);background:var(--ok-soft);border-color:transparent}
+  .chip.ok i{background:var(--ok)}
+  .chip.err{color:var(--err);background:var(--err-soft);border-color:transparent}
+  .chip.err i{background:var(--err)}
+
+  main{padding:0 16px 12px;display:grid;gap:10px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;box-shadow:var(--shadow);
+  }
+  .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  #stateTxt{font-weight:600}
+  .mute{color:var(--mute);font-size:12px}
+  .bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:9px}
+  .bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--acc),var(--acc-2));transition:width .3s ease}
+
+  button{
+    font:inherit;font-weight:500;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:11px;
+    padding:9px 10px;cursor:pointer;
+    transition:background .15s,border-color .15s,transform .08s,box-shadow .15s,filter .15s;
+  }
+  button:hover{background:var(--card-2);border-color:var(--line-2)}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  button.primary{
+    background:var(--grad);border-color:transparent;color:#fff;font-weight:650;padding:11px 12px;
+    box-shadow:0 8px 18px -10px rgba(99,102,241,.9);
+  }
+  button.primary:hover{filter:brightness(1.07);background:var(--grad);border-color:transparent}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .grid2{display:grid;grid-template-columns:1fr auto;gap:8px}
+
+  /* Champs */
+  .fields{display:grid;gap:13px}
+  .field{display:grid;gap:5px}
+  .field>label,.field-head label{color:var(--mute);font-size:11.5px;font-weight:650;letter-spacing:.01em}
+  .field-head{display:flex;justify-content:space-between;align-items:baseline}
+  .hint{font-size:11.5px;color:var(--mute);min-height:1.2em;line-height:1.4}
+  .hint.warn{color:var(--warn);font-weight:500}
+  input,select,textarea{
+    font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;
+    transition:border-color .15s,box-shadow .15s,background .15s;
+  }
+  input:hover,select:hover,textarea:hover{border-color:var(--line-2)}
+  input:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--acc);background:var(--card);box-shadow:0 0 0 3px var(--acc-soft);
+  }
+  select{
+    appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:30px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 11px center;
+  }
+  textarea{min-height:78px;resize:vertical;line-height:1.45}
+  input[type=range]{padding:0;accent-color:var(--acc);background:transparent;border:0;box-shadow:none}
+  input[type=range]:focus{box-shadow:none;background:transparent}
+  .with-btn{display:grid;grid-template-columns:1fr auto;gap:6px}
+  .icon-btn{width:36px;padding:0;display:grid;place-items:center;background:var(--card)}
+  .icon-btn svg{width:15px;height:15px}
+  .icon-btn.spin svg{animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .presets{display:flex;gap:6px}
+  .preset{padding:4px 12px;font-size:11.5px;font-weight:600;border-radius:999px;background:var(--card);color:var(--mute)}
+  .preset.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 4px 10px -6px rgba(99,102,241,.8)}
+  .preset.active:hover{filter:brightness(1.07);background:var(--grad)}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 13px;box-shadow:var(--shadow)}
+  summary{
+    cursor:pointer;font-weight:650;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;
+    padding:1px 0;user-select:none;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:'';flex:none;width:7px;height:7px;margin-right:3px;
+    border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);
+    transform:rotate(45deg);transition:transform .18s ease;
+  }
+  details[open] summary::after{transform:rotate(-135deg)}
+  details .fields{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+
+  .note{min-height:1.2em;color:var(--mute);font-size:11.5px;line-height:1.4;padding:0 1px}
+  .banner{
+    background:var(--warn-soft);border:1px solid rgba(217,119,6,.35);border-radius:var(--r);
+    padding:11px 13px;display:grid;gap:9px;
+  }
+  .banner .bar{background:rgba(148,155,175,.25);margin-top:0}
+  .banner.installed{
+    background:var(--card);border-color:var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;
+    padding:9px 12px;box-shadow:none;
+  }
+  .banner.installed span{font-size:11.5px;color:var(--mute)}
+  .banner.update{background:var(--acc-soft);border-color:rgba(99,102,241,.35)}
+  .banner.update .primary{padding:8px 11px;font-size:12px}
+  .banner.update .link{color:var(--acc);font-weight:600}
+  .update-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+
+  footer{
+    display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;
+    color:var(--mute);font-size:11px;padding:2px 15px 14px;
+  }
+  footer span{display:inline-flex;align-items:center;gap:6px}
+  #openOptions{justify-self:end}
+  footer>span:last-child{
+    grid-column:1/-1;justify-content:flex-end;flex-wrap:wrap;gap:2px 5px;
+    padding-top:8px;border-top:1px solid var(--line);
+  }
+  .link{
+    border:0;background:none;padding:0;color:var(--mute);text-decoration:none;border-radius:4px;font-weight:500;
+  }
+  .link:hover{background:none;color:var(--acc);text-decoration:underline}
+  :is(button,input,select,textarea,summary):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
+  @media (prefers-reduced-motion:reduce){
+    .icon-btn.spin svg{animation:none}
+    .bar i,details summary::after,button{transition:none}
+  }
+</style>
+
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/>
+      <circle cx="8.5" cy="12" r=".6"/><circle cx="12" cy="12" r=".6"/><circle cx="15.5" cy="12" r=".6"/>
+    </svg>
+  </div>
+  <div><h1>Manga Translator</h1><p id="sub">Traduction locale</p></div>
+  <span id="chip" class="chip"><i></i><span id="chipTxt">Vérification…</span></span>
+</header>
+
+<main>
+  <section class="card">
+    <div class="row"><b id="stateTxt">Inactif sur cette page</b><span id="stateCount" class="mute"></span></div>
+    <div class="bar"><i id="stateBar"></i></div>
+  </section>
+
+  <section id="updateBanner" class="banner update" hidden>
+    <div>
+      <b id="updateTitle">Mise à jour disponible</b><br>
+      <span id="updateText" class="mute"></span>
+    </div>
+    <div class="update-actions">
+      <button id="updateGet" class="primary">Télécharger la mise à jour</button>
+      <button id="updateNotes" class="link">Notes de version</button>
+      <button id="updateLater" class="link">Plus tard</button>
+    </div>
+  </section>
+
+  <section id="serverBanner" class="banner" hidden>
+    <div>
+      <b id="serverTitle">Accès au serveur requis</b><br>
+      <span id="serverText" class="mute"></span>
+    </div>
+    <button id="serverAllow" class="primary">Autoriser ce serveur</button>
+  </section>
+
+  <section id="engine" class="banner" hidden>
+    <div>
+      <b>Le moteur de traduction ne répond pas.</b><br>
+      <span class="mute">Un redémarrage de l'extension le répare (comme le bouton ⟳ de chrome://extensions).</span>
+    </div>
+    <button id="repair" class="primary">Redémarrer l'extension</button>
+  </section>
+
+  <section id="modelBanner" class="banner" hidden>
+    <div>
+      <b id="modelTitle">Modèle de détection requis</b><br>
+      <span id="modelText" class="mute">Téléchargement unique d'environ 168 Mo depuis Hugging Face (licence Apache-2.0), vérifié par empreinte SHA-256.</span>
+    </div>
+    <div class="bar"><i id="modelBar"></i></div>
+    <div class="grid2">
+      <button id="modelGet" class="primary">Télécharger le modèle</button>
+      <button id="modelCancel" hidden>Annuler</button>
+    </div>
+  </section>
+
+  <section id="packBanner" class="banner" hidden>
+    <div>
+      <b id="packTitle">Modèles du lecteur requis</b><br>
+      <span id="packText" class="mute"></span>
+    </div>
+    <div class="bar"><i id="packBar"></i></div>
+    <div class="grid2">
+      <button id="packGet" class="primary">Télécharger les modèles</button>
+      <button id="packCancel" hidden>Annuler</button>
+    </div>
+  </section>
+
+  <section id="packInstalled" class="banner installed" hidden>
+    <span id="packInstalledText"></span>
+    <button id="packDelete" class="link">Supprimer</button>
+  </section>
+
+  <button id="go" class="primary" title="Démarrer la traduction automatique">▶ Démarrer</button>
+  <div class="grid">
+    <button id="stop" title="Arrêter la traduction">■ Arrêter</button>
+    <button id="peek" title="Alt+O">👁 Original</button>
+    <button id="clear" title="Retirer la traduction">↺ Retirer</button>
+  </div>
+  <div id="note" class="note" aria-live="polite"></div>
+
+  <section class="card fields">
+    <div class="field">
+      <div class="field-head"><label for="model">Modèle</label></div>
+      <div class="with-btn">
+        <select id="model"><option value="">Automatique (modèle chargé)</option></select>
+        <button id="refresh" class="icon-btn" title="Actualiser la liste des modèles" aria-label="Actualiser la liste des modèles">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modelHint" class="hint"></div>
+    </div>
+
+    <div class="field">
+      <label for="langSel">Langue de traduction</label>
+      <select id="langSel">
+        <optgroup label="Courantes">
+          <option value="français">Français</option>
+          <option value="anglais">English · anglais</option>
+          <option value="espagnol">Español · espagnol</option>
+          <option value="portugais">Português · portugais</option>
+          <option value="allemand">Deutsch · allemand</option>
+          <option value="italien">Italiano · italien</option>
+        </optgroup>
+        <optgroup label="Autres">
+          <option value="néerlandais">Nederlands · néerlandais</option>
+          <option value="polonais">Polski · polonais</option>
+          <option value="russe">Русский · russe</option>
+          <option value="turc">Türkçe · turc</option>
+          <option value="arabe">العربية · arabe</option>
+          <option value="indonésien">Bahasa Indonesia · indonésien</option>
+          <option value="vietnamien">Tiếng Việt · vietnamien</option>
+          <option value="thaï">ไทย · thaï</option>
+          <option value="hindi">हिन्दी · hindi</option>
+          <option value="chinois simplifié">简体中文 · chinois simplifié</option>
+          <option value="japonais">日本語 · japonais</option>
+          <option value="coréen">한국어 · coréen</option>
+        </optgroup>
+        <option value="__other">Autre langue…</option>
+      </select>
+      <input id="targetLang" placeholder="Nom de la langue, ex. : suédois" hidden>
+    </div>
+
+    <div class="field">
+      <label for="readerSel">Lecteur de texte</label>
+      <select id="readerSel">
+        <option value="vision">Vision (le modèle lit les images)</option>
+        <option value="auto">Auto (meilleur OCR local)</option>
+        <option value="hybrid">Hybride (OCR local + Vision)</option>
+        <option value="mangaocr">manga-ocr (japonais)</option>
+        <option value="paddle">PaddleOCR (12 langues)</option>
+        <option value="ocr">Tesseract (léger)</option>
+      </select>
+      <div id="readerHint" class="hint"></div>
+    </div>
+    <div id="ocrLangField" class="field" hidden>
+      <label for="ocrLangSel">Langue du texte à lire</label>
+      <select id="ocrLangSel"></select>
+    </div>
+  </section>
+
+  <details>
+    <summary>Apparence et glossaire</summary>
+
+    <div class="field">
+      <label for="uiLang">Langue de l'interface</label>
+      <select id="uiLang">
+        <option value="auto">Automatique</option>
+        <option value="fr" data-keep>Français</option>
+        <option value="en" data-keep>English</option>
+      </select>
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label for="baseUrl">Serveur de traduction</label>
+        <input id="baseUrl">
+        <div class="presets">
+          <button class="preset" data-url="http://localhost:1234">LM Studio</button>
+          <button class="preset" data-url="http://localhost:11434">Ollama</button>
+        </div>
+        <div class="hint">LM Studio, Ollama ou tout serveur compatible OpenAI, sur cet ordinateur ou sur ton réseau local.</div>
+      </div>
+
+      <div class="field">
+        <label for="fontFamily">Police du texte</label>
+        <select id="fontFamily">
+          <option value="comic">Manga (style BD)</option>
+          <option value="balsamiq">Lettrage comics (Balsamiq)</option>
+          <option value="relief">Bulle BD (Comic Relief)</option>
+          <option value="hand">Manuscrite (Patrick Hand)</option>
+          <option value="shantell">Comics moderne (Shantell Sans)</option>
+          <option value="bangers">Titres et onomatopées (Bangers)</option>
+          <option value="sans">Sans-serif nette</option>
+          <option value="serif">Serif de lecture</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="fontScale">Taille du texte</label><span id="scaleVal" class="mute">100 %</span></div>
+        <input id="fontScale" type="range" min="0.6" max="1.2" step="0.05">
+      </div>
+      <div class="field">
+        <label for="glossary">Glossaire et consignes</label>
+        <textarea id="glossary" placeholder="Une ligne par entrée, par exemple :&#10;Nom d'origine = traduction choisie&#10;Ton familier, tutoiement entre amis"></textarea>
+      </div>
+    </div>
+  </details>
+</main>
+
+<footer>
+  <span class="kbd-hint">Alt+O : original / traduction</span>
+  <button id="openOptions" class="link">⚙ Options avancées</button>
+  <span class="foot-links">
+    <span id="verTxt"></span>
+    <span aria-hidden="true">·</span>
+    <button id="checkUpdate" class="link">Vérifier les mises à jour</button>
+    <span aria-hidden="true">·</span>
+    <button id="repairLink" class="link">Redémarrer</button>
+    <span aria-hidden="true">·</span>
+    <button id="purge" class="link">Vider le cache</button>
+  </span>
+</footer>
+<script src="../models/model.js"></script>
+<script src="../shared/config.js"></script>
+<script src="../shared/i18n.js"></script>
+<script src="../shared/ocr-langs.js"></script>
+<script src="../shared/sha256.js"></script>
+<script src="../shared/update.js"></script>
+<script src="../models/ocr-models.js"></script>
+<script src="popup.js"></script>

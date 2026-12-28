@@ -1,0 +1,24 @@
+{
+  "name": "manga-translator-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Navigateur : traduit les mangas, manhwas et webtoons directement dans la page, avec une IA locale (LM Studio ou Ollama).",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:chrome": "node tools/build.mjs chrome",
+    "build:firefox": "node tools/build.mjs firefox",
+    "pack": "node tools/build.mjs all --zip",
+    "check": "node tools/check.mjs all",
+    "test": "node --test tools/auto-hybrid.test.cjs tools/prompt-boost.test.cjs tools/fonts.test.cjs tools/ocr-langs.test.cjs tools/options-packs.test.cjs tools/update.test.cjs tools/server-lan.test.cjs tools/tools.test.mjs",
+    "fonts:data": "node tools/make-fonts-data.mjs",
+    "models:manifest": "node tools/make-manifest.mjs",
+    "models:fetch": "node tools/fetch-models.mjs",
+    "lint:firefox": "npx --yes web-ext lint --source-dir dist/firefox"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^31.3.0"
+  }
+}

@@ -1,0 +1,46 @@
+# Dépendances (npm install)
+node_modules/
+
+# Paquets construits et archives de publication (npm run build / npm run pack)
+# Les .zip sont joints aux Releases GitHub, jamais commités
+/dist/
+/build/
+*.zip
+
+# Modèles téléchargés pour le travail hors ligne (npm run models:fetch)
+# et gros fichiers de modèles à ne jamais committer
+/dev-models/
+*.onnx
+*.traineddata
+
+# Sorties locales de tools/migrate.mjs
+/migration/
+/migration-report.md
+
+# Journaux, fichiers temporaires et fichiers système
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.part
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Environnements et secrets locaux
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crx
+*.xpi
+
+# Éditeurs et IDE
+.vscode/
+.idea/
+.vs/

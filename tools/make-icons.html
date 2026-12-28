@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Icônes — Manga Translator</title>
+<style>
+  body{font:14px system-ui;padding:24px;max-width:560px}
+  a{display:inline-block;margin:10px 16px 10px 0;text-align:center;color:#4f46e5;text-decoration:none}
+  canvas{display:block;margin:0 auto 6px}
+</style>
+<h3>Icônes de l'extension</h3>
+<p>Clique sur chaque icône pour l'enregistrer, puis place les 4 fichiers dans un dossier <code>icons/</code>
+   à côté de <code>manifest.json</code>.</p>
+<div id="out"></div>
+<script>
+  function draw(size) {
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const ctx = c.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, size, size);
+    g.addColorStop(0, '#6366f1');
+    g.addColorStop(1, '#4338ca');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.roundRect(0, 0, size, size, size * 0.22);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.roundRect(size * 0.16, size * 0.2, size * 0.68, size * 0.46, size * 0.14);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(size * 0.3, size * 0.6);
+    ctx.lineTo(size * 0.26, size * 0.82);
+    ctx.lineTo(size * 0.5, size * 0.62);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#4338ca';
+    for (const cx of [0.34, 0.5, 0.66]) {
+      ctx.beginPath();
+      ctx.arc(size * cx, size * 0.43, size * 0.055, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    return c;
+  }
+  for (const s of [16, 32, 48, 128]) {
+    const c = draw(s);
+    const a = document.createElement('a');
+    a.href = c.toDataURL('image/png');
+    a.download = `icon${s}.png`;
+    a.append(c, `icon${s}.png`);
+    document.getElementById('out').append(a);
+  }
+</script>
