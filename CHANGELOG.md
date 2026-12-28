@@ -2,7 +2,7 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Le numéro de version est celui des deux manifestes (`manifests/*.json`).
 
-## [Non publié sur les magasins]
+## [Non publié]
 
 ### Ajouté
 - Traduction des mangas, manhwas et webtoons directement dans la page, avec une IA locale (LM Studio ou Ollama).

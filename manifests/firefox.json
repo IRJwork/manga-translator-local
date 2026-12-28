@@ -6,7 +6,7 @@
   "description": "__MSG_extDescription__",
   "browser_specific_settings": {
     "gecko": {
-      "id": "manga-translator-local@ton-domaine.example",
+      "id": "manga-translator-local@irjwork.github.io",
       "strict_min_version": "140.0",
       "data_collection_permissions": { "required": ["none"] }
     },
