@@ -4,6 +4,10 @@
   "private": true,
   "description": "Navigateur : traduit les mangas, manhwas et webtoons directement dans la page, avec une IA locale (LM Studio ou Ollama).",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IRJwork/manga-translator-local.git"
+  },
   "engines": { "node": ">=18" },
   "scripts": {
     "build": "node tools/build.mjs",
